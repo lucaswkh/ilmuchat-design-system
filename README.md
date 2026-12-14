@@ -1,22 +1,37 @@
 # ILMUchat Design System
 
-An interactive design system for ILMUchat, Malaysia’s AI assistant.
+[Open the published documentation](https://lucaswkh.github.io/ilmuchat-design-system/)
 
-![ILMUchat typography, colours and interface components](cover.png)
+![ILMUchat design foundations and interface examples](cover.png)
 
-## Explore v0.1.0
+## React migration · v0.2.0
 
-Download index.html and open it in a modern browser. No installation or API key is required. The browser loads Noto Sans from Google Fonts when online.
+Explore 14 documentation pages covering design principles, colour tokens, typography, spacing, reusable components and conversational AI. The conversation uses scripted replies. Attachments and form submissions are local simulations.
 
-- **Foundations** — Compare light and dark colours, test typography and explore spacing and radii.
-- **Components** — Copy SVG icons, try button states and explore cards, dialogs and notifications.
-- **AI Patterns** — Stop, resume and retry a scripted conversation.
-- **Resources** — Explore the React button example and accessibility checks.
+## Development
 
-The header switch changes the documentation theme. Component comparisons retain their own light and dark palettes.
+Use Node 24. From the repository root run
 
-## Implementation
+    cd app
+    npm install
+    npm run dev
 
-This snapshot contains the compiled website in a single HTML file. It combines HTML, CSS and JavaScript with React examples. The React Guide illustrates component usage. No npm package is published.
+Edit the components in app/src. Shared values live in tokens.json. Playground.jsx contains the product button, icons and common switches. Cards.jsx, Dialogs.jsx and Notifications.jsx implement the interactive examples. Button.jsx is the simplified example used by the React Guide.
+
+## Publish
+
+Run these commands inside app
+
+    npm run build
+    node stage.mjs
+
+Review the updated root index.html and assets alongside your source changes and commit them together. The stage script copies only the production build and leaves previous assets intact. Remove obsolete generated assets after checking that the new build has no references to them. GitHub Pages publishes the repository root on main. A feature branch does not update the public site.
+
+## Review checklist
+
+- Open each navigation link on a phone and a desktop.
+- Switch the site theme while comparing light and dark buttons.
+- Try the card skeleton, attachment previews, dialog forms and toast placements.
+- Stop and resume a simulated conversation.
 
 Built by Lucas Wong.

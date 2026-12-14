@@ -1,0 +1,47 @@
+.demo-btn {
+  --demo-fill: #171717;
+  --demo-ink: #171717;
+  --demo-on: white;
+  background: var(--demo-fill);
+  color: var(--demo-on);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font:
+    600 14px "Noto Sans",
+    sans-serif;
+  cursor: pointer;
+}
+.demo-btn[data-danger="true"] {
+  --demo-fill: #b41530;
+  --demo-ink: #b41530;
+}
+html[data-theme="dark"] .demo-btn {
+  --demo-fill: #f5f5f5;
+  --demo-ink: #f5f5f5;
+  --demo-on: #171717;
+}
+html[data-theme="dark"] .demo-btn[data-danger="true"] {
+  --demo-fill: #ffabbe;
+  --demo-ink: #ffabbe;
+}
+.demo-btn[data-plain="true"] {
+  background: transparent;
+  color: var(--demo-ink);
+  font-weight: 700;
+}
+.demo-btn[aria-pressed] {
+  border-color: var(--line);
+}
+.demo-btn[aria-pressed="true"] {
+  background: var(--active-surface);
+  border-color: currentColor;
+}
+.demo-btn:hover {
+  box-shadow: inset 0 0 0 50px #8882;
+}
+.demo-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
