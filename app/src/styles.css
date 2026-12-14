@@ -4369,3 +4369,8 @@ html[data-theme="dark"] .sidebar nav a:hover {
 .site-header .header-actions a.repo-button:hover {
   background: var(--active-surface);
 }
+
+.floating-notice{z-index:1000}.floating-notice[data-position^="Top"]{top:max(12px,env(safe-area-inset-top))}.floating-notice[data-position$="left"]{left:max(12px,env(safe-area-inset-left))}
+
+.floating-notice{z-index:1000}.floating-notice[data-position^="Top"]{top:max(12px,env(safe-area-inset-top))}.floating-notice[data-position$="left"]{left:max(12px,env(safe-area-inset-left))}
+

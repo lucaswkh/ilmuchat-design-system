@@ -86,14 +86,14 @@ function Conversation() {
   const [phase, set] = useState("ready"),
     [pos, seek] = useState(0),
     [version, switchTo] = useState(0);
-  const words = answers[version].split(" ");
+  const reply = answers[version];
   useEffect(() => {
     if (phase !== "writing") return;
-    if (pos >= words.length) {
+    if (pos >= reply.length) {
       set("complete");
       return;
     }
-    const timer = setTimeout(() => seek(pos + 1), 145);
+    const timer = setTimeout(() => seek(pos + 1), 24);
     return () => clearTimeout(timer);
   }, [phase, pos]);
   useEffect(() => {
@@ -117,7 +117,7 @@ function Conversation() {
     ],
     paused: [
       "Stopped",
-      "Keep the partial answer visible. Resume from the last word or start again.",
+      "Keep the partial answer visible. Resume from the last character or start again.",
     ],
     failed: [
       "Connection lost",
@@ -140,13 +140,17 @@ function Conversation() {
             How do I get from KL Sentral to Central Market by train?
           </div>
           <b>ILMUchat</b>
+          {phase === "failed" && <p role="alert">Connection lost. Retry to send the same question.</p>}
+          {phase === "failed" && <p role="alert">Connection lost. Retry to send the same question.</p>}
           <div className="reply">
             {phase === "ready"
               ? "Send the sample question to begin."
-              : words.slice(0, pos).join(" ")}
-            {phase === "writing" && " ▍"}
+              : reply.slice(0, pos)}
+            {phase === "writing" && <span aria-hidden="true">▍</span>}
           </div>
           <div className="actions">
+            {phase === "writing" && <Button plain onClick={() => set("failed")}>Simulate connection loss</Button>}
+            {phase === "writing" && <Button plain onClick={() => set("failed")}>Simulate connection loss</Button>}
             {phase === "writing" ? (
               <Button onClick={() => set("paused")}>Stop</Button>
             ) : (
@@ -190,13 +194,7 @@ function Conversation() {
           <strong>{states[phase][0]}</strong>
           <p>{states[phase][1]}</p>
         </div>
-        <Button
-          plain
-          onClick={() => set("failed")}
-          disabled={phase === "failed"}
-        >
-          Simulate connection loss
-        </Button>
+
       </div>
     </>
   );
@@ -325,3 +323,4 @@ export const pages = {
     </>
   ),
 };
+
