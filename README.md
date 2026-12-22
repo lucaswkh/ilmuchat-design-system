@@ -1,8 +1,7 @@
-# ILMUchat Design System
+# Design System by lucaswkh
 
 [Open the published documentation](https://lucaswkh.github.io/ilmuchat-design-system/)
 
-![ILMUchat design foundations and interface examples](cover.png)
 
 ## React migration · v0.2.0
 

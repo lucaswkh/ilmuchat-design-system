@@ -19,18 +19,19 @@ import React from "react";
 import { pages } from "./Resources";
 import { Search } from "./Search";
 import { Icons, Buttons } from "./Playground";
-import banner from "./banner.svg";
+
 export function PageHome() {
   return (
     <div id={"home"} className={"topic"}>
       <header className={"doc-intro"}>
         <span className={"spectrum"} />
-        <h1>{"ILMUchat Design System"}</h1>
+        <h1>{"Design System Portfolio" }</h1>
         <p className={"lead"}>
           {
             "Explore the foundations, components and conversation patterns behind Malaysia’s AI assistant."
           }
         </p>
+        <p className="portfolio-note">I recreated this site solely for my portfolio. The original design system was designed specifically for ILMUchat. This recreation may differ from the product’s current design system.</p>
         <Search />
         <div id={"quick"}>
           <a href={"#colors"}>
@@ -116,15 +117,7 @@ export function PageHome() {
         </div>
       </header>
       {pages.routes}
-      <img
-        className={"brand-ui-banner"}
-        src={banner}
-        width={"1796"}
-        height={"785"}
-        alt={
-          "ILMUchat UI kit showing typography, color palette, chat fields, buttons, form controls, icons, and cards."
-        }
-      />
+
     </div>
   );
 }
